@@ -16,6 +16,6 @@ kubectl -n argocd patch svc argocd-server -p '{
 
 # Print initial admin password
 PASS="$(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d)"
-echo "✅ ArgoCD URL: http://localhost:30080"
+echo "✅ ArgoCD URL: https://localhost:30080"
 echo "✅ ArgoCD login: admin"
 echo "✅ ArgoCD password: $PASS"

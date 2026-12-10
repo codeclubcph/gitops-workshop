@@ -1,1 +1,12 @@
-kubectl get pods -A | grep my-app
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-notifications-cm
+  namespace: argocd
+data:
+  template.workshop-health-degraded: |
+    message: |
+      Application {{.app.metadata.name}} is {{.app.status.health.status}}.
+  trigger.workshop-health-degraded: |
+    - when: app.status.health.status == 'Degraded'
+      send: [workshop-health-degraded]

@@ -1,6 +1,12 @@
 # gitops-workshop
 # GitOps Without Vendor Lock-In (ArgoCD + Terraform + OPA)
 
+Follow the [complete workshop guide](WORKSHOP.md) after installing the
+prerequisites. It includes a four-hour agenda with presentation notes, breaks,
+hands-on exercises, troubleshooting, and cleanup, plus advanced follow-up
+exercises.
+Facilitators can use the separate [facilitator guide](workshop/facilitator.md).
+
 ## Prerequisites
 
 The workshop uses Docker, kubectl, kind, Helm, Git, and Terraform (Terraform is

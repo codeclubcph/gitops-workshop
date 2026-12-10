@@ -8,7 +8,9 @@ spec:
   source:
     repoURL: https://github.com/codeclubcph/gitops-workshop.git
     targetRevision: main
-    path: argocd # This tells Argo to watch the folder containing your other App manifests!
+    path: argocd
+    directory:
+      include: '{application-dev.yaml,application-prod.yaml}'
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
