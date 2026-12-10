@@ -11,8 +11,10 @@ the constraint CRD before creating the constraint:
 ```bash
 ./scripts/30-install-gatekeeper.sh
 kubectl apply -f policies/gatekeepers/constrainttemplate-deny-privileged.yaml
+kubectl wait --for=create \
+  crd/k8sdenyprivileged.constraints.gatekeeper.sh --timeout=120s
 kubectl wait --for=condition=Established \
-  crd/k8sdenyprivilegeds.constraints.gatekeeper.sh --timeout=120s
+  crd/k8sdenyprivileged.constraints.gatekeeper.sh --timeout=120s
 kubectl apply -f policies/gatekeepers/constraint-deny-privileged.yaml
 ```
 
